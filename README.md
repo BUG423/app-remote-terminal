@@ -1,5 +1,7 @@
 # 💻 app-remote-terminal
 
+恢复环境与 AI 接手请先读[2026 年 12 月 2 日交接记录](docs/handoff-2026-12-02.md)。
+
 [![Release](https://img.shields.io/github/v/release/BUG423/app-remote-terminal?color=brightgreen)](https://github.com/BUG423/app-remote-terminal/releases)
 [![Platform: Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
 [![Platform: Desktop](https://img.shields.io/badge/Platform-Desktop_(Win%20%7C%20Mac%20%7C%20Linux)-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
