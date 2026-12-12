@@ -1,11 +1,8 @@
 # 💻 app-remote-terminal
 
-恢复环境与 AI 接手请先读[2026 年 12 月 2 日交接记录](docs/handoff-2026-12-02.md)。
-
-[![Release](https://img.shields.io/github/v/release/BUG423/app-remote-terminal?color=brightgreen)](https://github.com/BUG423/app-remote-terminal/releases)
 [![Platform: Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
 [![Platform: Desktop](https://img.shields.io/badge/Platform-Desktop_(Win%20%7C%20Mac%20%7C%20Linux)-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
-[![Runtime: Node.js](https://img.shields.io/badge/Runtime-Node.js_20%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Runtime: Node.js](https://img.shields.io/badge/Runtime-Node.js_20--24-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Protocol: WSS](https://img.shields.io/badge/Protocol-WSS_v2-blue?logo=websocket&logoColor=white)](https://websockets.spec.whatwg.org/)
 [![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC_BY--NC--ND_4.0-red.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
@@ -13,11 +10,11 @@
 
 ---
 
-## 📥 快速下载与安装
+## 📦 获取客户端
 
-前往 **[GitHub Releases 最新发布页](https://github.com/BUG423/app-remote-terminal/releases)** 获取最新多端客户端与发布安装包：
+[发布页](https://github.com/BUG423/app-remote-terminal/releases) 暂无预编译安装包。可按下方[构建与测试](#-构建与测试)从源码打包 Android 和桌面客户端。共用界面与发布流程见[客户端说明](clients/README.md)。
 
-👉 **[点击直接进入 Releases 下载各平台客户端](https://github.com/BUG423/app-remote-terminal/releases)**
+恢复环境与 AI 接手请先读[2026 年 12 月 2 日交接记录](docs/handoff-2026-12-02.md)。
 
 ---
 
@@ -220,15 +217,18 @@ chmod 600 agent/config.json
 ### 构建客户端
 
 ```bash
-# 构建 Android 客户端 (需 JDK 17 及 Android SDK Platform 35)
-cd clients/android
-./gradlew assembleRelease
+# 在仓库根目录执行，使用 Node.js 20 至 24，先安装共用界面依赖
+npm ci --prefix clients
 
-# 构建桌面客户端 (Electron)
-cd clients/desktop
-npm ci
-npm run dist
+# Android 调试包需要 JDK 17 和 Android SDK Platform 35
+(cd clients/android && ./gradlew assembleDebug)
+
+# 桌面客户端使用 Electron
+npm ci --prefix clients/desktop
+npm run dist --prefix clients/desktop
 ```
+
+如需生成 Android 发布构建，可在仓库根目录运行 `(cd clients/android && ./gradlew assembleRelease)`。分发前请完成签名和回归测试。
 
 ### 自动化测试
 
